@@ -16,8 +16,8 @@
 <script src="updates.js"></script>
 <script src="site-updates.js?v=20261002-3" defer></script>
 <script src="analytics.js?v=20261024-1" defer></script>
-<script src="regional-prices.js?v=20261123-subscription-prices"></script>
-<script src="packs.js?v=20261123-subscription-prices"></script>
+<script src="regional-prices.js?v=20261216-daily-rerun-prices"></script>
+<script src="packs.js?v=20261216-daily-rerun-prices"></script>
 <style>
   :root{
     /* pink → purple dream palette (ref: Tulimond) */
@@ -627,6 +627,7 @@
     <div class="card">
       <div class="field-head calc-heading"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9.5 3 6 9l6 12M14.5 3 18 9l-6 12"/></svg>抽卡目標換算</h2><button class="text-action" type="button" onclick="resetConverter()">重設換算</button></div>
       <div class="field"><label for="poolSel">① 先選擇卡池類型</label><select id="poolSel" onchange="calc()"></select></div>
+      <p class="hint" id="poolEstimateNote" role="status" hidden></p>
       <div class="meta-line" style="margin:2px 0 10px">② 再輸入持有資源與抽卡目標</div>
       <div class="grid2">
         <div class="field"><label for="curDia">目前持有（鑽）</label><input type="number" id="curDia" inputmode="numeric" placeholder="0" oninput="calc()"></div>
@@ -635,8 +636,9 @@
       <div class="goal-rules" id="goalRules" role="note" aria-label="抽卡保底與抽數繼承規則">
         <strong>抽數規則</strong>
         <ul>
-          <li>日卡池以外的活動池：140 抽內必得當期活動五星卡。</li>
+          <li>月卡、生日與混池（含復刻）：140 抽內必得當期活動五星卡。</li>
           <li>日卡池：140 抽可得活動五星卡；累計 150 抽會送自選盒，選一張當期日卡。</li>
+          <li>日卡復刻池的保底、返還與自選盒規則尚待當期公告確認。</li>
           <li>一般活動池之間會繼承抽數；復刻池只繼承同一復刻池的抽數。</li>
         </ul>
       </div>
@@ -1186,6 +1188,9 @@ function calc(){
     : `為後續密集排期先存 · 相當於 ${reserveData.dia.toLocaleString()} 鑽`;
   const selectedPool=window.normalizePackPool(document.getElementById('poolSel').value);
   document.getElementById('poolSel').value=selectedPool;
+  const poolEstimateNote=document.getElementById('poolEstimateNote');
+  poolEstimateNote.textContent=(window.PACK_POOL_ESTIMATES||{})[selectedPool]||'';
+  poolEstimateNote.hidden=!poolEstimateNote.textContent;
   // 累抽返還只依「這次預計實抽」計算；預留抽數尚未抽出，不會觸發返券。
   const estimatedGifts=officialTicketCount(selectedPool,pulls);
   const gifts=availableOfficialTickets(selectedPool,pulls);
