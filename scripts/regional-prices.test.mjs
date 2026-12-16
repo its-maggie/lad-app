@@ -74,7 +74,7 @@ test('rerun pool structures differ by the 590 tier and mixed-rerun references fo
     assert.equal(tiers.at(-1).cumCost,total);
   }
 });
-test('daily prices stay estimated while user-confirmed monthly prices follow birthday tiers; direct evidence takes priority',()=>{
+test('daily screenshot prices are confirmed while monthly prices retain their cross-pool evidence',()=>{
   const w=load();
   for(const [pool,currency,prices] of [
     ['日卡池','HKD',[5,8,38,78,98,218,428]],
@@ -84,9 +84,9 @@ test('daily prices stay estimated while user-confirmed monthly prices follow bir
   ]){
     const tiers=w.getPackTiers(pool,currency);
     assert.deepEqual(Array.from(tiers,t=>t.price),prices);
-    const status=pool==='日卡池'?'estimated':'confirmed';
-    assert.ok(tiers.every(t=>t.priceStatus===status));
-    assert.ok(tiers.every(t=>t.priceMethod.includes(pool==='日卡池'?'截圖售價':'使用者確認')));
+    assert.ok(tiers.every(t=>t.priceStatus==='confirmed'));
+    assert.ok(tiers.every(t=>t.priceMethod.includes(pool==='日卡池'?'玩家截圖實價':'使用者確認')));
+    if(pool==='日卡池')assert.ok(tiers.every(t=>t.priceSource.includes('日卡池-')));
   }
   assert.equal(w.getPackTiers('月卡池','HKD').at(-1).cumCost,3033);
   assert.equal(w.getPackTiers('月卡池','MYR').at(-1).cumCost,1767.6);
@@ -95,22 +95,52 @@ test('daily prices stay estimated while user-confirmed monthly prices follow bir
   assert.equal(w.getPackTiers('月卡池','MYR')[3].price,38.9);
   assert.equal(w.getPackTiers('月卡池','MYR')[3].priceStatus,'confirmed');
 });
-test('HKD and MYR event pools are confirmed except daily pools, without treating missing prices as confirmed',()=>{
+test('HKD and MYR existing event pools are confirmed while daily rerun prices remain estimates',()=>{
   const w=load();
   for(const currency of ['HKD','MYR']){
-    for(const pool of ['混池','月卡池','生日池','月卡復刻池','生日復刻池','混池復刻池']){
+    for(const pool of ['日卡池','混池','月卡池','生日池','月卡復刻池','生日復刻池','混池復刻池']){
       assert.ok(w.getPackTiers(pool,currency).every(t=>t.priceStatus==='confirmed'),`${pool} ${currency}`);
     }
-    assert.ok(w.getPackTiers('日卡池',currency).every(t=>t.priceStatus==='estimated'));
+    assert.ok(w.getPackTiers('日卡復刻池',currency).every(t=>t.priceStatus==='estimated'));
   }
-  assert.ok(w.REGIONAL_PACK_PRICE_REFERENCES.filter(r=>r.pool!=='日卡池').every(r=>r.confirmed&&r.confirmedAt==='2026-10-24'));
+  assert.ok(w.REGIONAL_PACK_PRICE_REFERENCES.filter(r=>r.pool!=='日卡復刻池').every(r=>r.confirmed&&r.confirmedAt==='2026-10-24'));
+});
+test('missing daily TWD screenshot tier stays available without claiming screenshot evidence',()=>{
+  const w=load(),tiers=w.getPackTiers('日卡池','TWD');
+  assert.equal(tiers.length,7);
+  assert.deepEqual([tiers[0].price,tiers[0].packPulls,tiers[0].qty],[15,1,5]);
+  assert.equal(tiers[0].priceSource,'戀與深空_禮包總表');
+  assert.ok(tiers.slice(1).every(t=>t.priceSource==='references/prices/日卡池-台幣.PNG'));
+  assert.equal(tiers.at(-1).cumPulls,371);
+  assert.equal(tiers.at(-1).cumCost,13635);
+});
+test('daily rerun uses five estimated tiers in every currency without inventing free tickets',()=>{
+  const w=load();
+  for(const [currency,prices,total] of [['TWD',[30,150,320,390,820],9870],['HKD',[8,38,68,98,218],2588],['MYR',[4.9,22.9,39.9,59.9,124.9],1496.4]]){
+    const tiers=w.getPackTiers('日卡復刻池',currency);
+    assert.deepEqual(Array.from(tiers,t=>t.price),prices);
+    assert.ok(tiers.every(t=>t.priceStatus==='estimated'));
+    assert.equal(tiers.at(-1).cumPulls,254);
+    assert.equal(tiers.at(-1).cumCost,total);
+  }
+  assert.equal(w.OFFICIAL_TICKET_RULES['日卡復刻池'].initial,0);
+  assert.equal(w.OFFICIAL_TICKET_RULES['日卡復刻池'].milestones.length,0);
+  assert.match(w.PACK_POOL_ESTIMATES['日卡復刻池'],/尚待開池確認/);
+  w.REGIONAL_PACK_PRICES=w.REGIONAL_PACK_PRICES.filter(r=>!(r.pool==='生日復刻池'&&r.tier==='三'&&r.currency==='HKD'));
+  assert.equal(w.resolvePackPrice('日卡復刻池','三','HKD').status,'missing');
+  w.REGIONAL_PACK_PRICES.push({pool:'日卡復刻池',tier:'三',currency:'HKD',price:78,source:'future-daily-rerun-screenshot'});
+  assert.equal(w.resolvePackPrice('日卡復刻池','三','HKD').status,'confirmed');
 });
 test('unknown or conflicting prices stay unknown, and unknown pulls are not given a single-pull cost',()=>{
   const w=load();
   w.REGIONAL_PACK_PRICES.push({pool:'混池',tier:'四',currency:'HKD',price:68,source:'conflict'});
   assert.equal(w.getPackTiers('混池','HKD')[3].price,null);
   assert.equal(w.getPackTiers('混池','HKD').at(-1).cumCost,null);
+  assert.equal(w.getPackTiers('日卡池','HKD')[3].price,78);
+  w.REGIONAL_PACK_PRICES.push({pool:'日卡池',tier:'四',currency:'HKD',price:68,source:'daily-conflict'});
   assert.equal(w.getPackTiers('日卡池','HKD')[3].price,null);
+  w.REGIONAL_PACK_PRICES=w.REGIONAL_PACK_PRICES.filter(r=>!(r.pool==='日卡池'&&r.tier==='三'&&r.currency==='MYR'));
+  assert.equal(w.resolvePackPrice('日卡池','三','MYR').status,'missing');
   assert.equal(w.getPackTiers('混池復刻池','HKD')[2].price,null);
   assert.equal(w.getPackTiers('混池復刻池','HKD').at(-1).cumCost,null);
   w.REGIONAL_PACK_PRICES=w.REGIONAL_PACK_PRICES.filter(r=>!(r.pool==='生日池'&&r.tier==='四'&&r.currency==='MYR'));
