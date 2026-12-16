@@ -308,7 +308,7 @@ test('mixed-rerun regional references enable recommendations and preserve the ti
   }
 });
 
-test('confirmed regional prices remove estimate labels and expense warnings; daily estimates remain visible',()=>{
+test('confirmed daily prices remove estimate labels while daily rerun estimates remain visible',()=>{
   const {context,get}=mount({calc:{pool:'月卡池',pulls:50}});
   context.setWalletCurrency=()=>{};
   context.todayStr=()=> '2026-10-24';
@@ -317,7 +317,7 @@ test('confirmed regional prices remove estimate labels and expense warnings; dai
   get('expAmt').focus=()=>{};
   for(const currency of ['HKD','MYR']){
     context.setPackCurrency(currency);
-    for(const pool of ['混池','月卡池','生日池','月卡復刻池','生日復刻池','混池復刻池']){
+    for(const pool of ['日卡池','混池','月卡池','生日池','月卡復刻池','生日復刻池','混池復刻池']){
       get('poolSel').value=pool;context.calc();
       assert.doesNotMatch(get('packTable').innerHTML,/推估/,`${pool} ${currency}`);
       assert.doesNotMatch(get('packTotalNote').textContent,/推估/);
@@ -325,7 +325,7 @@ test('confirmed regional prices remove estimate labels and expense warnings; dai
       context.prefillRecommendedExpense();
       assert.doesNotMatch(get('expNote').value,/推估/);
     }
-    get('poolSel').value='日卡池';context.calc();
+    get('poolSel').value='日卡復刻池';context.calc();
     assert.match(get('packTable').innerHTML,/推估/);
     assert.match(get('packTotalNote').textContent,/推估/);
     assert.equal(get('packPriceNote').hidden,false);
