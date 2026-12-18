@@ -1013,6 +1013,7 @@ function isForecast(e){return !!e.tentative;}
 function evInfo(e){
   if(!e.start)return{pill:e.tentative?'情報':'日期待定',cls:'tbd'};
   const dS=dayDiff(e.start),dE=dayDiff(e.end||e.start);
+  if(e.type==='pass'&&!e.end&&dS<=0)return{pill:'結束日待確認',cls:'tbd'};
   if(dE<0)return{pill:'已結束',cls:'past'};
   if(dS<=0)return{pill:`進行中 · 剩${dE}天`,cls:'live'};
   return{pill:`${dS}天後`,cls:'soon'};
@@ -1033,6 +1034,7 @@ function evItemHTML(e){
   const info=evInfo(e);
   const range=e.start?(e.end&&e.end!==e.start?`${e.start} ~ ${e.end}`:e.start):'日期未定';
   const sub=[evLabel[e.type]||'活動',range];
+  if(e.type==='pass'&&!e.end)sub.push('結束日待確認');
   if(isForecast(e))sub.push('預測');
   if(e.cost)sub.push('預估 '+NT(e.cost));
   const leads=Array.isArray(e.leads)?e.leads:[];
