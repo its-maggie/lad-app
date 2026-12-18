@@ -130,7 +130,7 @@ test('daily rerun applies confirmed purchase limits across currencies and priori
   assert.equal(w.OFFICIAL_TICKET_RULES['日卡復刻池'].milestones.length,0);
   assert.deepEqual(Array.from(w.getPackTiers('生日復刻池'),t=>t.qty),[1,1,1,3,10]);
   assert.deepEqual(Array.from(w.getPackTiers('月卡復刻池'),t=>t.qty),[1,1,1,3,10]);
-  assert.match(w.PACK_POOL_ESTIMATES['日卡復刻池'],/限購數已依商店截圖更新/);
+  assert.equal(w.PACK_POOL_ESTIMATES['日卡復刻池'],undefined);
   w.REGIONAL_PACK_PRICES=w.REGIONAL_PACK_PRICES.filter(r=>!(r.pool==='生日復刻池'&&r.tier==='三'&&r.currency==='HKD'));
   assert.equal(w.resolvePackPrice('日卡復刻池','三','HKD').status,'missing');
   w.REGIONAL_PACK_PRICES.push({pool:'日卡復刻池',tier:'三',currency:'HKD',price:78,source:'future-daily-rerun-screenshot'});

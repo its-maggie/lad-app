@@ -327,8 +327,8 @@ test('confirmed daily prices remove estimate labels while daily rerun estimates 
       assert.doesNotMatch(get('expNote').value,/推估/);
     }
     get('poolSel').value='日卡復刻池';context.calc();
-    assert.equal(get('poolEstimateNote').hidden,false);
-    assert.match(get('poolEstimateNote').textContent,/限購數已依商店截圖更新/);
+    assert.equal(get('poolEstimateNote').hidden,true);
+    assert.equal(get('poolEstimateNote').textContent,'');
     assert.equal(get('officialTickets').value,0);
     assert.match(get('packTable').innerHTML,/推估/);
     assert.match(get('packTotalNote').textContent,/推估/);
