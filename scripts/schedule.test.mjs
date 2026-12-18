@@ -66,6 +66,18 @@ test('forecasts retain their status after the event ends; confirmed events remai
   }
 });
 
+test('a confirmed promise opening with no end date stays distinct from a forecast or a finished event', () => {
+  const event = { name: '新密約・黎深／秦徹', type: 'pass', start: '2026-12-29', end: '', tentative: false, leads: ['黎深', '秦徹'] };
+  for (const today of ['2026-12-18', '2026-12-29', '2026-12-30']) {
+    const { context } = mount([event], today);
+    assert.equal(context.isForecast(event), false);
+    assert.match(context.evItemHTML(event), /結束日待確認/);
+    assert.doesNotMatch(context.evItemHTML(event), /已結束|NaN|預測/);
+    if (today >= event.start) assert.equal(context.evInfo(event).pill, '結束日待確認');
+    assert.deepEqual(Object.keys(context.eventsByDay([event])), ['2026-12-29']);
+  }
+});
+
 test('calendar bars and list icons use dashed forecast styling, including past forecasts', () => {
   const events = [
     { name: '預測生日池', type: 'birthday', start: '2027-02-27', end: '2027-03-07', tentative: true, leads: [] },
