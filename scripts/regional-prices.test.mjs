@@ -114,18 +114,23 @@ test('missing daily TWD screenshot tier stays available without claiming screens
   assert.equal(tiers.at(-1).cumPulls,371);
   assert.equal(tiers.at(-1).cumCost,13635);
 });
-test('daily rerun uses five estimated tiers in every currency without inventing free tickets',()=>{
+test('daily rerun applies confirmed purchase limits across currencies and prioritizes TWD screenshot prices',()=>{
   const w=load();
-  for(const [currency,prices,total] of [['TWD',[30,150,320,390,820],9870],['HKD',[8,38,68,98,218],2588],['MYR',[4.9,22.9,39.9,59.9,124.9],1496.4]]){
+  for(const [currency,prices,total] of [['TWD',[30,150,320,390,820],11450],['HKD',[8,38,68,98,218],2936],['MYR',[4.9,22.9,39.9,59.9,124.9],1701.8]]){
     const tiers=w.getPackTiers('日卡復刻池',currency);
     assert.deepEqual(Array.from(tiers,t=>t.price),prices);
-    assert.ok(tiers.every(t=>t.priceStatus==='estimated'));
-    assert.equal(tiers.at(-1).cumPulls,254);
+    assert.deepEqual(Array.from(tiers,t=>t.qty),[1,3,5,3,10]);
+    assert.deepEqual(Array.from(tiers,t=>t.packPulls),[2,6,10,12,20]);
+    assert.ok(tiers.every(t=>t.priceStatus===(currency==='TWD'?'confirmed':'estimated')));
+    if(currency==='TWD')assert.ok(tiers.every(t=>t.priceSource==='references/prices/日卡復刻池-台幣.jpg'));
+    assert.equal(tiers.at(-1).cumPulls,306);
     assert.equal(tiers.at(-1).cumCost,total);
   }
   assert.equal(w.OFFICIAL_TICKET_RULES['日卡復刻池'].initial,0);
   assert.equal(w.OFFICIAL_TICKET_RULES['日卡復刻池'].milestones.length,0);
-  assert.match(w.PACK_POOL_ESTIMATES['日卡復刻池'],/尚待開池確認/);
+  assert.deepEqual(Array.from(w.getPackTiers('生日復刻池'),t=>t.qty),[1,1,1,3,10]);
+  assert.deepEqual(Array.from(w.getPackTiers('月卡復刻池'),t=>t.qty),[1,1,1,3,10]);
+  assert.match(w.PACK_POOL_ESTIMATES['日卡復刻池'],/限購數已依商店截圖更新/);
   w.REGIONAL_PACK_PRICES=w.REGIONAL_PACK_PRICES.filter(r=>!(r.pool==='生日復刻池'&&r.tier==='三'&&r.currency==='HKD'));
   assert.equal(w.resolvePackPrice('日卡復刻池','三','HKD').status,'missing');
   w.REGIONAL_PACK_PRICES.push({pool:'日卡復刻池',tier:'三',currency:'HKD',price:78,source:'future-daily-rerun-screenshot'});

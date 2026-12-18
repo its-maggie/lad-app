@@ -328,7 +328,7 @@ test('confirmed daily prices remove estimate labels while daily rerun estimates 
     }
     get('poolSel').value='日卡復刻池';context.calc();
     assert.equal(get('poolEstimateNote').hidden,false);
-    assert.match(get('poolEstimateNote').textContent,/尚待開池確認/);
+    assert.match(get('poolEstimateNote').textContent,/限購數已依商店截圖更新/);
     assert.equal(get('officialTickets').value,0);
     assert.match(get('packTable').innerHTML,/推估/);
     assert.match(get('packTotalNote').textContent,/推估/);
@@ -337,7 +337,7 @@ test('confirmed daily prices remove estimate labels while daily rerun estimates 
     assert.match(get('expNote').value,/推估/);
   }
   context.setPackCurrency('TWD');
-  for(const pool of ['日卡池','混池','月卡池','生日池','月卡復刻池','生日復刻池','混池復刻池','協會補給']){
+  for(const pool of ['日卡池','混池','月卡池','生日池','日卡復刻池','月卡復刻池','生日復刻池','混池復刻池','協會補給']){
     get('poolSel').value=pool;context.calc();
     assert.equal(get('packPriceNote').hidden,true,pool);
     assert.equal(get('packPriceNote').textContent,'');
