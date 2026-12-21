@@ -308,7 +308,7 @@ test('mixed-rerun regional references enable recommendations and preserve the ti
   }
 });
 
-test('confirmed daily prices remove estimate labels while daily rerun estimates remain visible',()=>{
+test('confirmed event prices carry through to wallet entries without estimate labels',()=>{
   const {context,get}=mount({calc:{pool:'月卡池',pulls:50}});
   context.setWalletCurrency=()=>{};
   context.todayStr=()=> '2026-10-24';
@@ -317,7 +317,7 @@ test('confirmed daily prices remove estimate labels while daily rerun estimates 
   get('expAmt').focus=()=>{};
   for(const currency of ['HKD','MYR']){
     context.setPackCurrency(currency);
-    for(const pool of ['日卡池','混池','月卡池','生日池','月卡復刻池','生日復刻池','混池復刻池']){
+    for(const pool of ['日卡池','混池','月卡池','生日池','日卡復刻池','月卡復刻池','生日復刻池','混池復刻池']){
       get('poolSel').value=pool;context.calc();
       assert.doesNotMatch(get('packTable').innerHTML,/推估/,`${pool} ${currency}`);
       assert.doesNotMatch(get('packTotalNote').textContent,/推估/);
@@ -325,16 +325,13 @@ test('confirmed daily prices remove estimate labels while daily rerun estimates 
       assert.equal(get('poolEstimateNote').hidden,true);
       context.prefillRecommendedExpense();
       assert.doesNotMatch(get('expNote').value,/推估/);
+      if(pool==='日卡復刻池'){
+        assert.equal(get('poolEstimateNote').textContent,'');
+        assert.equal(get('officialTickets').value,0);
+        assert.equal(get('packTotalValue').textContent,currency==='HKD'?'HK$356':'RM223.3');
+        assert.equal(get('expAmt').value,currency==='HKD'?356:223.3);
+      }
     }
-    get('poolSel').value='日卡復刻池';context.calc();
-    assert.equal(get('poolEstimateNote').hidden,true);
-    assert.equal(get('poolEstimateNote').textContent,'');
-    assert.equal(get('officialTickets').value,0);
-    assert.match(get('packTable').innerHTML,/推估/);
-    assert.match(get('packTotalNote').textContent,/推估/);
-    assert.equal(get('packPriceNote').hidden,false);
-    context.prefillRecommendedExpense();
-    assert.match(get('expNote').value,/推估/);
   }
   context.setPackCurrency('TWD');
   for(const pool of ['日卡池','混池','月卡池','生日池','日卡復刻池','月卡復刻池','生日復刻池','混池復刻池','協會補給']){
