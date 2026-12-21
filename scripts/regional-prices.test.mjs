@@ -95,15 +95,14 @@ test('daily screenshot prices are confirmed while monthly prices retain their cr
   assert.equal(w.getPackTiers('月卡池','MYR')[3].price,38.9);
   assert.equal(w.getPackTiers('月卡池','MYR')[3].priceStatus,'confirmed');
 });
-test('HKD and MYR existing event pools are confirmed while daily rerun prices remain estimates',()=>{
+test('all event pools have confirmed HKD and MYR prices',()=>{
   const w=load();
   for(const currency of ['HKD','MYR']){
-    for(const pool of ['日卡池','混池','月卡池','生日池','月卡復刻池','生日復刻池','混池復刻池']){
+    for(const pool of ['日卡池','混池','月卡池','生日池','日卡復刻池','月卡復刻池','生日復刻池','混池復刻池']){
       assert.ok(w.getPackTiers(pool,currency).every(t=>t.priceStatus==='confirmed'),`${pool} ${currency}`);
     }
-    assert.ok(w.getPackTiers('日卡復刻池',currency).every(t=>t.priceStatus==='estimated'));
   }
-  assert.ok(w.REGIONAL_PACK_PRICE_REFERENCES.filter(r=>r.pool!=='日卡復刻池').every(r=>r.confirmed&&r.confirmedAt==='2026-10-24'));
+  assert.ok(w.REGIONAL_PACK_PRICE_REFERENCES.every(r=>r.confirmed&&r.confirmedAt==='2026-10-24'));
 });
 test('missing daily TWD screenshot tier stays available without claiming screenshot evidence',()=>{
   const w=load(),tiers=w.getPackTiers('日卡池','TWD');
@@ -114,15 +113,24 @@ test('missing daily TWD screenshot tier stays available without claiming screens
   assert.equal(tiers.at(-1).cumPulls,371);
   assert.equal(tiers.at(-1).cumCost,13635);
 });
-test('daily rerun applies confirmed purchase limits across currencies and prioritizes TWD screenshot prices',()=>{
+test('daily rerun uses its own screenshot prices and shared limits across all currencies',()=>{
   const w=load();
-  for(const [currency,prices,total] of [['TWD',[30,150,320,390,820],11450],['HKD',[8,38,68,98,218],2936],['MYR',[4.9,22.9,39.9,59.9,124.9],1701.8]]){
+  for(const [currency,prices,total,file] of [
+    ['TWD',[30,150,320,390,820],11450,'日卡復刻池-台幣.jpg'],
+    ['HKD',[8,38,78,98,218],2986,'日卡復刻池-港幣.JPG'],
+    ['MYR',[4.9,22.9,49.9,59.9,124.9],1751.8,'日卡復刻池-馬幣.JPG']
+  ]){
     const tiers=w.getPackTiers('日卡復刻池',currency);
     assert.deepEqual(Array.from(tiers,t=>t.price),prices);
     assert.deepEqual(Array.from(tiers,t=>t.qty),[1,3,5,3,10]);
     assert.deepEqual(Array.from(tiers,t=>t.packPulls),[2,6,10,12,20]);
-    assert.ok(tiers.every(t=>t.priceStatus===(currency==='TWD'?'confirmed':'estimated')));
-    if(currency==='TWD')assert.ok(tiers.every(t=>t.priceSource==='references/prices/日卡復刻池-台幣.jpg'));
+    assert.ok(tiers.every(t=>t.priceStatus==='confirmed'&&t.priceSource===`references/prices/${file}`));
+    if(currency!=='TWD'){
+      const rows=w.REGIONAL_PACK_PRICES.filter(r=>r.pool==='日卡復刻池'&&r.currency===currency);
+      assert.equal(rows.length,5);
+      assert.ok(rows.every(r=>r.received==='2026-12-21'));
+      assert.deepEqual(Array.from(rows,r=>r.twdPrice),[30,150,320,390,820]);
+    }
     assert.equal(tiers.at(-1).cumPulls,306);
     assert.equal(tiers.at(-1).cumCost,total);
   }
@@ -131,10 +139,10 @@ test('daily rerun applies confirmed purchase limits across currencies and priori
   assert.deepEqual(Array.from(w.getPackTiers('生日復刻池'),t=>t.qty),[1,1,1,3,10]);
   assert.deepEqual(Array.from(w.getPackTiers('月卡復刻池'),t=>t.qty),[1,1,1,3,10]);
   assert.equal(w.PACK_POOL_ESTIMATES['日卡復刻池'],undefined);
-  w.REGIONAL_PACK_PRICES=w.REGIONAL_PACK_PRICES.filter(r=>!(r.pool==='生日復刻池'&&r.tier==='三'&&r.currency==='HKD'));
+  assert.ok(!w.REGIONAL_PACK_PRICE_REFERENCES.some(r=>r.pool==='日卡復刻池'));
+  w.REGIONAL_PACK_PRICES=w.REGIONAL_PACK_PRICES.filter(r=>!(r.pool==='日卡復刻池'&&r.tier==='三'&&r.currency==='HKD'));
   assert.equal(w.resolvePackPrice('日卡復刻池','三','HKD').status,'missing');
-  w.REGIONAL_PACK_PRICES.push({pool:'日卡復刻池',tier:'三',currency:'HKD',price:78,source:'future-daily-rerun-screenshot'});
-  assert.equal(w.resolvePackPrice('日卡復刻池','三','HKD').status,'confirmed');
+  assert.equal(w.resolvePackPrice('生日復刻池','三','HKD').price,68);
 });
 test('unknown or conflicting prices stay unknown, and unknown pulls are not given a single-pull cost',()=>{
   const w=load();
