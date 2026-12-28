@@ -10,10 +10,10 @@
 
 ### 2026-12-28 · 記帳複製功能與 UX／Persona 更新
 
-- **基準**　網頁 `maggie/anniversary-mixed-20261224`（`1d06d5f`）；App `maggie/anniversary-mixed-20261224`（`683cf4f`，保留既有 2026-12-10 導覽與排期未提交變更）。兩邊本機皆尚未提交、推送或部署，未新增玩家公告。
+- **基準**　網頁開發分支 `maggie/wallet-copy-20261228`（正式檔 `d003125`、研究與交接 `5bbb8f4`，已推送至 `origin`）；正式發布分支 `origin/main` 已更新至 `542340c`（僅含正式站 5 個檔案，未含研究稿與內部文件）。App 分支 `maggie/anniversary-mixed-20261224`（`683cf4f`，保留既有 2026-12-10 導覽與排期未提交變更）本機尚未提交、推送或部署。兩版皆未新增玩家公告。
 - **完成**　依使用者指定同步更新正式網頁版（`index.html`、`analytics.js`、`docs/analytics.md`、`scripts/wallet-currency.test.mjs`、`scripts/analytics.test.mjs`）與 App 版（`src/domain/budget.ts`、`src/features/wallet/useWalletModel.ts`、`WalletScreen.web.tsx`、`WalletScreen.native.tsx`、`src/web.css`、`test/budget.test.ts`）。月份明細每筆花費新增「複製」，表單卡片新增同幣別跨月去重「快速複製最近紀錄」（最多 3 筆），採帶入表單並保留有效消費日期（空白則預設今日）再確認儲存。另依 23 筆匿名問卷彙整更新兩版 `ux-research.html`（v1.3）及新增 `docs/ux-research-feedback-2026-12-28.md`，補上「消費記帳者」行為模式與直接記帳旅程路徑。
-- **驗證**　網頁 51 項 Node 測試、JS 語法與公告位置檢查通過；App `tsc --noEmit`、ESLint（排除既有未追蹤 `artifacts/2026-11-12-ui-proposals/**`）、15 項 Node 測試、229 項 Vitest 測試、`npm run verify:ios-bundle`（8.5 MiB Hermes）及 `npm run export:web` + `npm run verify:web`（24 檔／33 bundle／5.7 MiB）通過；瀏覽器驗證網頁、App Web 與 `ux-research.html` 在 320／390／1440px 均無水平溢出且複製流程正常。原生 iOS 實機互動與日期鍵盤仍待實機／Simulator 驗收。
-- **下一步**　若要將網頁版上線，請比對 `origin/main`（`61183ff`），只挑正式網站檔案（`index.html`、`analytics.js` 等），勿把 `ux-research.html`、研究回饋文件與未追蹤檔一併帶入正式分支；確認是否需要功能公告與 App TestFlight 建置。
+- **驗證**　網頁 51 項 Node 測試（正式分支 48 項）、JS 語法與公告位置檢查通過；GitHub Actions `Deploy to Vercel`（Run `52257871930`）成功部署 `542340c` 至 `https://lad-pocket.vercel.app/`，正式站 `index.html` 與 `analytics.js` SHA-256 與本機完全一致，內部文件回傳 404。App `tsc --noEmit`、ESLint（排除既有未追蹤 `artifacts/2026-11-12-ui-proposals/**`）、15 項 Node 測試、229 項 Vitest 測試、`npm run verify:ios-bundle`（8.5 MiB Hermes）及 `npm run export:web` + `npm run verify:web`（24 檔／33 bundle／5.7 MiB）通過；瀏覽器驗證網頁、App Web 與 `ux-research.html` 在 320／390／1440px 均無水平溢出且複製流程正常。原生 iOS 實機互動與日期鍵盤仍待實機／Simulator 驗收。
+- **下一步**　正式網頁版已驗證上線。App 端變更仍在 `深空省省App` 本機工作樹；後續依使用者指示確認是否提交 App 分支、發布 App Web（須先依 `DEPLOYMENT_HANDOFF.md` 完成 preview／DB migration 與會員 QA）、建置 TestFlight，或新增玩家功能公告。
 
 ### 2026-12-28 · 共用知識庫
 
