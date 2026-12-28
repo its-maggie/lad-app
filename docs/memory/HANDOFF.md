@@ -8,6 +8,13 @@
 
 ## 近期工作
 
+### 2026-12-28 · 記帳複製功能與 UX／Persona 更新
+
+- **基準**　網頁 `maggie/anniversary-mixed-20261224`（`1d06d5f`）；App `maggie/anniversary-mixed-20261224`（`683cf4f`，保留既有 2026-12-10 導覽與排期未提交變更）。兩邊本機皆尚未提交、推送或部署，未新增玩家公告。
+- **完成**　依使用者指定同步更新正式網頁版（`index.html`、`analytics.js`、`docs/analytics.md`、`scripts/wallet-currency.test.mjs`、`scripts/analytics.test.mjs`）與 App 版（`src/domain/budget.ts`、`src/features/wallet/useWalletModel.ts`、`WalletScreen.web.tsx`、`WalletScreen.native.tsx`、`src/web.css`、`test/budget.test.ts`）。月份明細每筆花費新增「複製」，表單卡片新增同幣別跨月去重「快速複製最近紀錄」（最多 3 筆），採帶入表單並保留有效消費日期（空白則預設今日）再確認儲存。另依 23 筆匿名問卷彙整更新兩版 `ux-research.html`（v1.3）及新增 `docs/ux-research-feedback-2026-12-28.md`，補上「消費記帳者」行為模式與直接記帳旅程路徑。
+- **驗證**　網頁 51 項 Node 測試、JS 語法與公告位置檢查通過；App `tsc --noEmit`、ESLint（排除既有未追蹤 `artifacts/2026-11-12-ui-proposals/**`）、15 項 Node 測試、229 項 Vitest 測試、`npm run verify:ios-bundle`（8.5 MiB Hermes）及 `npm run export:web` + `npm run verify:web`（24 檔／33 bundle／5.7 MiB）通過；瀏覽器驗證網頁、App Web 與 `ux-research.html` 在 320／390／1440px 均無水平溢出且複製流程正常。原生 iOS 實機互動與日期鍵盤仍待實機／Simulator 驗收。
+- **下一步**　若要將網頁版上線，請比對 `origin/main`（`61183ff`），只挑正式網站檔案（`index.html`、`analytics.js` 等），勿把 `ux-research.html`、研究回饋文件與未追蹤檔一併帶入正式分支；確認是否需要功能公告與 App TestFlight 建置。
+
 ### 2026-12-28 · 共用知識庫
 
 - **基準**　網頁分支 `maggie/anniversary-mixed-20261224` 的 `b35f1ef`。當時本機記錄的 `origin/main` 為 `61183ff`。兩者提交歷史不同，檔案差異只有 `ux-research.html` 和研究回饋文件。切換或發布前重新比對，勿把研究稿一併帶入。

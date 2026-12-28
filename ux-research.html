@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2d2347">
   <title>深空省省｜產品定位與 UX Research</title>
-  <meta name="description" content="深空省省的產品定位、18 筆問卷回饋分析、網頁與 App 功能現況、User Journey 與下一輪 UX Research 計畫。">
+  <meta name="description" content="深空省省的產品定位、23 筆問卷回饋分析、網頁與 App 功能現況、User Journey、Persona 與下一輪 UX Research 計畫。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +42,7 @@
     .position blockquote{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,36px);line-height:1.55;margin:0}
     .position p{color:rgba(255,255,255,.76);margin:20px 0 0}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .grid.two{grid-template-columns:repeat(2,1fr)}
     .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
     .card p,.card li{font-size:14px;color:var(--muted)}
     ul{margin:12px 0 0;padding-left:1.2em}
@@ -84,7 +85,7 @@
     }
     @media(max-width:540px){
       .shell{width:min(100% - 28px,1120px)}.topbar{align-items:flex-start}.topbar a{display:none}
-      section{padding:48px 0}.grid,.metrics,.journey,.persona-detail{grid-template-columns:1fr}.step{min-height:auto}.position{padding:26px}
+      section{padding:48px 0}.grid,.grid.two,.metrics,.journey,.persona-detail{grid-template-columns:1fr}.step{min-height:auto}.position{padding:26px}
     }
     @media print{body{background:white}.topbar a{display:none}.card,.position,.step,.quote{box-shadow:none;break-inside:avoid}section{padding:34px 0}}
   </style>
@@ -100,9 +101,9 @@
       <div>
         <div class="eyebrow">Product Strategy · UX Research</div>
         <h1>把想抽的心情，<br>變成有把握的計畫。</h1>
-        <p class="lead">依 18 筆玩家問卷回覆更新產品定位與核心旅程，並補上 App 已實作的五星追蹤。研究重點轉向：玩家能否看懂目前狀態，並把追蹤結果用於下一次規劃。</p>
+        <p class="lead">依 23 筆玩家問卷回覆更新產品定位、核心旅程與行為型 Persona，補上直接記帳與重複花費複製需求，以及 App 已實作的五星追蹤。研究重點聚焦於：玩家能否看懂目前狀態、無負擔完成重複記帳，並把追蹤結果用於下一次規劃。</p>
       </div>
-      <div class="meta">研究文件版本<b>v1.2 · 2026.11.12</b><br>資料基礎<b>18 筆玩家回覆＋兩版原始碼</b><br>最新問卷回覆<b>2026.10.24</b></div>
+      <div class="meta">研究文件版本<b>v1.3 · 2026.12.28</b><br>資料基礎<b>23 筆玩家回覆＋兩版原始碼</b><br>最新問卷回覆<b>2026.12.26</b></div>
     </div>
 
     <section>
@@ -115,7 +116,7 @@
           <p>網頁版提供排期、換算、禮包試算與記帳；App 另有多活動規劃與五星追蹤，將目前累計與保證狀態接回下一次換算。</p>
         </div>
         <div class="grid">
-          <article class="card"><span class="tag">目標使用者</span><h3>需要分配資源的玩家</h3><p>包含無課與有消費的玩家。18 筆回覆中有 4 筆自述最近 30 天未課金；是否有固定推角、如何分配資源，仍需訪談確認。</p></article>
+          <article class="card"><span class="tag">目標使用者</span><h3>需要分配資源與管理預算的玩家</h3><p>包含無課、日常記帳與不同消費區間的玩家。23 筆回覆中有 4 筆自述未課金，也有回訪玩家直接以記帳與預算管理為主；是否有固定推角、如何分配資源，仍需訪談確認。</p></article>
           <article class="card"><span class="tag">核心需求</span><h3>降低不確定與後悔</h3><p>在密集排期與複雜禮包間，快速確認資源缺口、儲蓄時間與最低成本。</p></article>
           <article class="card"><span class="tag">產品價值</span><h3>把規劃接上實際狀態</h3><p>用剩餘金券、所在地售價與每月預算做決策；App 可再依實際抽卡紀錄調整下一次目標。</p></article>
         </div>
@@ -126,12 +127,12 @@
       <div class="shell">
         <div class="section-label">02 · Journey</div>
         <h2>核心 User Journey</h2>
-        <p class="intro">這是依創作者 Journey、問卷線索與現有功能整理的任務流程，尚未經完整觀察驗證。玩家可能在活動中途加入，也可能只查排期，不一定走完每一步。</p>
+        <p class="intro">這是依創作者 Journey、問卷線索與現有功能整理的任務流程，尚未經完整觀察驗證。玩家可能在活動中途加入，可能只查排期，也可能不經過換算就直接進入錢包記帳，不一定走完每一步。</p>
         <div class="journey">
           <article class="step"><h3>掌握最近排程</h3><p>獵人小姐進入產品，首先看到日曆，快速理解近期有哪些卡池與活動。</p><div class="moment">產品接觸點：排程 Tab</div></article>
           <article class="step"><h3>計算資源缺口</h3><p>切換到換算，輸入目前持有鑽石、剩餘金券與接下來的目標抽數。活動已開始時，可調整官方贈券的可用張數，了解還需要存多少鑽。</p><div class="moment">產品接觸點：換算 Tab</div></article>
           <article class="step"><h3>選擇最省禮包</h3><p>活動當天再次確認缺口，查看需要買到哪一檔禮包最划算。</p><div class="moment">關鍵決策點：禮包推薦</div></article>
-          <article class="step"><h3>完成消費紀錄</h3><p>將已選禮包帶入記帳，核對幣別與實付金額後儲存，確認本月支出。</p><div class="moment">網頁：預算 · App：錢包</div></article>
+          <article class="step"><h3>完成消費紀錄</h3><p>可將已選禮包帶入記帳，也可直接開啟錢包手動記帳，或複製既有／最近紀錄快速補登重複花費，核對幣別與日期後儲存。</p><div class="moment">網頁：錢包 · App：錢包</div></article>
           <article class="step"><h3>追蹤並重新規劃</h3><p>在 App 手動更新目前累計、保證狀態與五星結果，再將目標抽數帶入換算，規劃下一次資源。</p><div class="moment">App：追蹤 → 換算</div></article>
         </div>
       </div>
@@ -146,15 +147,15 @@
         <div class="persona">
           <aside class="quote"><div class="avatar" aria-hidden="true">獵</div><blockquote>想先知道手上的資源夠不夠，再決定要存多少、是否需要買禮包。</blockquote><p>依任務整理的情境句，非玩家原話。</p></aside>
           <div class="persona-detail">
-            <article class="card"><span class="tag">任務線索</span><h3>她可能來做什麼</h3><ul><li>查近期排期與男主篩選</li><li>計算抽卡目標與存鑽缺口</li><li>用所在地幣別管理支出</li><li>補上已使用的金券與許願次數</li></ul></article>
-            <article class="card"><span class="tag">核心動機</span><h3>她想得到什麼</h3><ul><li>確保喜歡的卡池有足夠資源</li><li>在有限預算中取得更高價值</li><li>減少臨時課金與買錯禮包</li><li>保留下一個卡池的安全感</li></ul></article>
-            <article class="card"><span class="tag">推定痛點</span><h3>現在為何困難</h3><ul><li>排期與官方情報散落各處</li><li>贈券、返券規則增加心算負擔</li><li>禮包階級與限購組合複雜</li><li>抽卡情緒容易蓋過預算判斷</li></ul></article>
+            <article class="card"><span class="tag">任務線索</span><h3>她可能來做什麼</h3><ul><li>查近期排期與男主篩選</li><li>計算抽卡目標與存鑽缺口</li><li>用所在地幣別記錄例行與重複課金支出</li><li>補上已使用的金券與許願次數</li></ul></article>
+            <article class="card"><span class="tag">核心動機</span><h3>她想得到什麼</h3><ul><li>確保喜歡的卡池有足夠資源</li><li>在有限預算中取得更高價值</li><li>減少臨時課金、買錯禮包與重複記帳負擔</li><li>保留下一個卡池的安全感</li></ul></article>
+            <article class="card"><span class="tag">推定痛點</span><h3>現在為何困難</h3><ul><li>排期與官方情報散落各處</li><li>贈券、返券規則增加心算負擔</li><li>禮包階級與限購組合複雜</li><li>月卡、密約與同階禮包常重複購買，每次重打記帳欄位容易煩躁</li></ul></article>
             <article class="card"><span class="tag">待驗證假設</span><h3>我們還不知道</h3><ul><li>她多久規劃一次、何時回訪</li><li>能否正確辨認官方與預測</li><li>推薦結果需要哪些說明才敢採用</li><li>是否願意持續手動記帳與追蹤</li></ul></article>
           </div>
         </div>
-        <h3 style="margin-top:42px;font-size:24px">由回饋形成的三種行為型 Persona</h3>
-        <p class="intro">這不是三種固定的人。一位玩家可能在活動前是規劃者、活動當天變成精算者，抽完後又成為追蹤者。分群目的是辨認不同任務，而不是替玩家貼標籤。</p>
-        <div class="grid">
+        <h3 style="margin-top:42px;font-size:24px">由回饋形成的四種行為型 Persona</h3>
+        <p class="intro">這不是四種固定的人。一位玩家可能在活動前是規劃者、活動當天變成精算者、日常或連續買包時成為記帳者，抽完後再成為追蹤者；也可能只使用記帳而不進入換算。分群目的是辨認不同任務，而不是替玩家貼標籤。</p>
+        <div class="grid two">
           <article class="card">
             <span class="tag">活動前 · 長期規劃</span>
             <h3>存鑽規劃者</h3>
@@ -167,9 +168,17 @@
             <span class="tag">活動當天 · 即時決策</span>
             <h3>禮包精算者</h3>
             <p>已經決定要抽，現在要用最少成本補足缺口。她需要快速、透明且能直接執行的推薦。</p>
-            <div class="fact"><b>主要任務</b><span>計算缺口、比較檔位、確認總花費、完成記帳</span></div>
+            <div class="fact"><b>主要任務</b><span>計算缺口、比較檔位、確認總花費、帶入記帳</span></div>
             <div class="fact"><b>成功時刻</b><span>看懂為什麼推薦這一檔，買完不必重新輸入資料</span></div>
-            <div class="fact"><b>研究假設</b><span>推薦依據的透明度會直接影響她是否採用結果</span></div>
+            <div class="fact"><b>研究假設</b><span>推薦依據與各池限購的透明度會直接影響她是否採用結果</span></div>
+          </article>
+          <article class="card">
+            <span class="tag">日常與連續買包 · 直接記帳</span>
+            <h3>消費記帳者</h3>
+            <p>問卷回訪回覆顯示，部分玩家並未使用換算或禮包試算，而是直接把錢包當作課金帳本與預算警戒線，記錄月卡、週卡、密約或重複購買的禮包。</p>
+            <div class="fact"><b>主要任務</b><span>設定月預算、手動新增或複製既有／最近花費、檢視剩餘額度與月度趨勢</span></div>
+            <div class="fact"><b>成功時刻</b><span>重複消費不必重打金額、類別與備註，核對日期後即可完成記帳</span></div>
+            <div class="fact"><b>研究假設</b><span>降低重複輸入摩擦可能提升長期記帳持續性；複製後預設日期是否符合當天記帳與補登習慣仍待驗證</span></div>
           </article>
           <article class="card">
             <span class="tag">活動後 · 結果回顧</span>
@@ -180,7 +189,16 @@
             <div class="fact"><b>研究假設</b><span>追蹤可能減少重算負擔；記錄成本、統計理解與回訪效果尚未量測</span></div>
           </article>
         </div>
-        <div class="status"><span class="known">已實作：App 五星紀錄、累計／保證校正、統計與帶入換算</span><span class="assumed">待驗證：記錄負擔、保底與統計理解、持續使用</span></div>
+        <div class="status"><span class="known">已實作：兩版記帳複製與最近紀錄帶入；App 五星紀錄、累計／保證校正、統計與帶入換算</span><span class="assumed">待驗證：複製日期理解、記錄負擔、保底與統計理解、持續使用</span></div>
+        <article class="card" style="margin-top:24px">
+          <span class="tag">問卷主題 · 重複記帳</span>
+          <h3>直接記帳且有重複課金項目的玩家</h3>
+          <p>2026 年 12 月回訪回饋顯示，部分以錢包記帳與預算管理為主的玩家並未經過換算與禮包試算，而是直接在錢包記錄日常與多次重複購買的項目，希望增加複製功能以減少重複輸入。</p>
+          <div class="fact"><b>Persona 補充</b><span>記帳不只是換算後的延伸步驟；「消費記帳者」會直接從錢包開始，需要獨立於換算之外的省力記帳方式。</span></div>
+          <div class="fact"><b>主要需求</b><span>能從既有明細複製單筆花費，並在月初或連續購買時快速帶入最近記過的常見項目，且不混入其他幣別。</span></div>
+          <div class="fact"><b>成功時刻</b><span>選取過去相近花費後自動帶入金額、類別與備註，確認消費日期無誤即可一鍵儲存，也不怕誤觸直接多記一筆。</span></div>
+          <div class="fact"><b>目前狀態與待驗證</b><span>網頁與 App（Web＋原生）已於明細列新增「複製」，並於表單提供同幣別最多 3 筆去重「快速複製最近紀錄」。仍待測試玩家對「帶入表單再儲存」與日期保留規則的理解。</span></div>
+        </article>
         <article class="card" style="margin-top:24px">
           <span class="tag">問卷主題 · 活動中途加入</span>
           <h3>活動進行中才開始使用的玩家</h3>
@@ -193,11 +211,11 @@
         <article class="card" style="margin-top:24px">
           <span class="tag">問卷主題 · 地區幣別</span>
           <h3>以所在地價格規劃課金的玩家</h3>
-          <p>3 筆回覆提出港幣或馬幣需求，其中包含錢包記帳。由此延伸的設計情境是：從所在地禮包售價到實際記帳，都應保留玩家使用的幣別。</p>
-          <div class="fact"><b>Persona 補充</b><span>「禮包精算者」的需求也受商店地區與幣別影響；相同抽數需要以所在地的實際價格規劃。</span></div>
-          <div class="fact"><b>主要需求</b><span>切換新台幣、港幣或馬來西亞令吉，查看各階價格、單抽成本及購買合計，並清楚辨認實價與推估價。</span></div>
+          <p>累計 4 筆回覆提出地區幣別需求（3 筆為港幣或馬幣，另於 2026 年 11 月新增 1 筆詢問加幣與美金）。從所在地禮包售價到實際記帳，都應保留玩家使用的幣別。</p>
+          <div class="fact"><b>Persona 補充</b><span>「禮包精算者」與「消費記帳者」都受商店地區與幣別影響；相同抽數與日常花費需要以所在地的實際價格規劃。</span></div>
+          <div class="fact"><b>主要需求</b><span>切換所在地幣別查看各階價格、單抽成本及購買合計，並清楚辨認實價與推估價。</span></div>
           <div class="fact"><b>成功時刻</b><span>不用自行換算，就能看懂遊戲中要付多少錢；記帳時也不會把不同幣別加在一起。</span></div>
-          <div class="fact"><b>目前狀態與待驗證</b><span>兩版均支援新台幣、港幣與馬幣，並分開記帳。需確認實價／推估價是否清楚，以及禮包帶入錢包時能否保留正確幣別。</span></div>
+          <div class="fact"><b>目前狀態與待驗證</b><span>兩版均支援新台幣、港幣與馬幣，並分開記帳；加幣與美金需先取得各池商店售價截圖與評估維護範圍。需確認實價／推估價是否清楚，以及禮包帶入錢包時能否保留正確幣別。</span></div>
         </article>
       </div>
     </section>
@@ -219,30 +237,30 @@
       <div class="shell">
         <div class="section-label">05 · Feedback Evidence</div>
         <h2>目前的回饋告訴我們什麼</h2>
-        <p class="intro">2026 年 11 月 12 日讀取「表單回覆 1」，共 19 筆提交；排除 1 筆明確標記的串接測試，納入 9 月 21 日至 10 月 24 日的 18 筆玩家回覆。這是自願填答的回覆筆數，未確認為 18 位不同玩家，也未記錄各筆使用的是網頁或 App。</p>
+        <p class="intro">2026 年 12 月 28 日讀取「表單回覆 1」，共 24 筆提交；排除 1 筆明確標記的串接測試，納入 9 月 21 日至 12 月 26 日的 23 筆玩家回覆（較 11 月 12 日增加 5 筆回訪回覆）。這是自願填答的回覆筆數，未確認為 23 位不同玩家，也未記錄各筆使用的是網頁或 App；選填聯絡欄位不納入研究彙整。</p>
         <p><a href="https://docs.google.com/spreadsheets/d/1b9kafD-DF2tCByzzkIdgvD2PHv6axCzz4jTU2LEpA7U/edit?gid=1081149252#gid=1081149252" target="_blank" rel="noopener noreferrer">查看問卷來源（需存取權限）↗</a></p>
         <div class="metrics">
-          <div class="metric"><b>14 / 18</b><span>自述第一次使用，另 4 筆為回訪</span></div>
-          <div class="metric"><b>8 / 18</b><span>主要查排期；7 筆主要做抽卡／存鑽換算</span></div>
-          <div class="metric"><b>5 / 17</b><span>看過排期的回覆中，自述不太或完全分不清官方／預測</span></div>
-          <div class="metric"><b>8 / 18</b><span>尚無法評價整體好用程度</span></div>
+          <div class="metric"><b>14 / 23</b><span>自述第一次使用，另 9 筆為回訪（新增 5 筆皆為回訪）</span></div>
+          <div class="metric"><b>9 / 23</b><span>主要查排期；9 筆做換算；3 筆直接記帳；1 筆禮包試算</span></div>
+          <div class="metric"><b>5 / 22</b><span>看過排期的回覆中，自述不太或完全分不清官方／預測</span></div>
+          <div class="metric"><b>4 / 23</b><span>優先改善選記帳管理，與排期並列最多</span></div>
         </div>
         <div class="table-wrap" style="margin-top:24px">
           <table>
             <caption>各題分開計算有效回答；未使用、無法判斷不編成分數。</caption>
             <thead><tr><th scope="col">研究訊號</th><th scope="col">目前結果</th><th scope="col">可以如何解讀</th></tr></thead>
             <tbody>
-              <tr><td>最近一次任務</td><td>排期 8；換算 7；記帳 2；自填多功能 1，共 18 筆。</td><td>排期與換算是本次樣本主要入口；多功能回答保留原分類，不拆成多位使用者。</td></tr>
-              <tr><td>自述完成情況</td><td>獨立完成 5；需協助完成 1；部分完成 4；只是逛逛 8。</td><td>依 Q3 排除逛逛後為 5／10 獨立完成；Q2／Q3 有 8 筆任務表述不一致，保留註記，不能當成觀察完成率。</td></tr>
-              <tr><td>主觀評價與信任</td><td>整體評價有效 10 筆，皆為 4–5 分；換算 4–5 分為 7／11；禮包為 8／12。</td><td>整體評價另有 8 筆無法判斷，換算 7 筆未使用，禮包 6 筆未使用。高分不能取代新手測試。</td></tr>
-              <tr><td>官方／預測辨識</td><td>清楚 5；大致 7；不太清楚 3；完全分不清 2；未看過 1。</td><td>優先以實際排期測辨識，尚無正確率資料。</td></tr>
-              <tr><td>回訪意圖</td><td>一定會 7；可能會 9；未確定 2。</td><td>16／18 表達正向意圖，尚未量測實際留存或追蹤功能的回訪效果。</td></tr>
+              <tr><td>最近一次任務</td><td>排期 9；換算 9；記帳 3；禮包試算 1；自填多功能 1，共 23 筆。</td><td>排期與換算仍是主要入口；記帳主任務與禮包試算在回訪回覆中更明顯，多功能回答保留原分類。</td></tr>
+              <tr><td>自述完成情況</td><td>獨立完成 7；需協助完成 2；部分完成 5；只是逛逛 9。</td><td>依 Q3 排除逛逛後為 7／14 獨立完成；Q2／Q3 有 9 筆任務表述不一致，保留註記，不能當成觀察完成率。</td></tr>
+              <tr><td>主觀評價與信任</td><td>整體評價有效 15 筆，皆為 4–5 分；換算 4–5 分為 10／14；禮包為 10／15。</td><td>整體評價另有 8 筆無法判斷，換算 9 筆未使用，禮包 8 筆未使用。高分不能取代新手與行動裝置實測。</td></tr>
+              <tr><td>官方／預測辨識</td><td>清楚 9；大致 8；不太清楚 3；完全分不清 2；未看過 1。</td><td>新增 5 筆皆能清楚或大致分辨，但仍需以實際排期測試辨識正確率。</td></tr>
+              <tr><td>回訪意圖</td><td>一定會 11；可能會 9；未確定 3。</td><td>20／23 表達正向意圖，仍不能當作實際留存率。</td></tr>
             </tbody>
           </table>
         </div>
         <div class="grid">
-          <article class="card"><span class="tag">改善優先序 · 開放回答</span><h3>先處理影響決策的資訊</h3><p>4 筆優先改善排期資訊；3 筆要求港幣／馬幣；2 筆選記帳管理；1 筆選換算說明；1 筆提 MyCard；7 筆無特別想改善。另有 3 筆具體文字談金券、返券或已許願次數，主題可重疊。</p></article>
-          <article class="card"><span class="tag">資料品質</span><h3>保留不一致與空白</h3><p>8 筆雖選了主要任務，完成題卻選「只是逛逛」。4 筆填寫具體經驗欄，其中 1 筆僅填「無」；不把空白或「無」當成沒有遇到問題。</p></article>
+          <article class="card"><span class="tag">改善優先序 · 開放回答</span><h3>排期與記帳並列焦點</h3><p>4 筆優先改善排期；4 筆選記帳管理（含 1 筆具體要求記帳複製）；3 筆 Q8 與 1 筆 Q10 提地區幣別（港幣／馬幣／加幣／美金）；復刻池禮包上限、手機版面與操作、換算說明、MyCard 各 1 筆；8 筆無特別想改善。另有 3 筆早先文字談金券、返券或已許願次數。</p></article>
+          <article class="card"><span class="tag">資料品質</span><h3>保留不一致與空白</h3><p>9 筆雖選了主要任務，完成題卻選「只是逛逛」。7 筆填寫具體經驗欄，其中 1 筆僅填「無」；不把空白或「無」當成沒有遇到問題。Q13 選填聯絡方式僅供確認需求，不公開也不納入分析。</p></article>
           <article class="card"><span class="tag">研究限制</span><h3>功能現況另行核對</h3><p>問卷沒有平台、App 版本或追蹤專題，不能判定追蹤功能的滿意度。以下「已實作」依本機原始碼確認，使用效果仍需任務測試。</p></article>
         </div>
       </div>
@@ -252,16 +270,16 @@
       <div class="shell">
         <div class="section-label">06 · Opportunities</div>
         <h2>Journey 對產品設計的啟示</h2>
-        <p class="intro">功能狀態以 2026 年 11 月 12 日兩版原始碼為準。優先度是依決策影響與回饋整理的研究安排，並非問卷投票排名，也不代表功能已完成可用性驗收。</p>
+        <p class="intro">功能狀態以 2026 年 12 月 28 日兩版原始碼為準。優先度是依決策影響與回饋整理的研究安排，並非問卷投票排名，也不代表功能已完成可用性驗收。</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">旅程／回饋</th><th scope="col">目前功能狀態</th><th scope="col">下一步研究或改善</th><th scope="col">優先度</th></tr></thead>
             <tbody>
               <tr><td>查看排程<br>4 筆優先改善資訊；5 筆辨識困難</td><td>兩版均標示官方／預測；App 可從排期帶入規劃。</td><td>請玩家指出一筆官方與一筆預測，說出判斷依據；再確認更新日期與來源是否易找。</td><td class="priority">P0</td></tr>
-              <tr><td>活動中途計算缺口<br>金券、返券與已許願次數</td><td>兩版可手動調整官方金券、恢復自動並預留資源；App 有追蹤目標帶入。</td><td>用「部分贈券已使用」情境檢查目標抽數、持有券與後續返券的理解，找出重複計算。</td><td class="priority">P0</td></tr>
-              <tr><td>選禮包與記帳<br>3 筆地區幣別需求</td><td>兩版支援 TWD／HKD／MYR、實價／推估標示與禮包帶入錢包；記帳仍需確認儲存。</td><td>核對所在地售價、手動包數、帶入金額與幣別；測試玩家能否理解推薦限制。</td><td class="priority">P0</td></tr>
+              <tr><td>活動中途計算缺口與復刻上限<br>金券、返券、已許願次數、復刻禮包限購</td><td>兩版可手動調整官方金券、恢復自動並預留資源；2026 年 12 月已依截圖修正日卡復刻限購與三地實價；App 有追蹤目標帶入。</td><td>用「部分贈券已使用」與復刻池情境檢查目標抽數、持有券、限購與後續返券的理解，找出重複計算。</td><td class="priority">P0</td></tr>
+              <tr><td>選禮包與直接記帳<br>4 筆優先改善記帳（含複製需求）；4 筆地區幣別需求</td><td>兩版支援 TWD／HKD／MYR、實價／推估標示與禮包帶入；兩版新增明細「複製」與「快速複製最近紀錄」帶入表單。CAD／USD 尚未支援。</td><td>測試直接記帳與複製（日期提示、跨月續記、幣別隔離）及禮包帶入流程；收集 CAD／USD 商店截圖再評估擴充。</td><td class="priority">P0</td></tr>
               <tr><td>抽卡後追蹤<br>已許願次數需求</td><td>App 已有三條累計線、五星紀錄、保證校正、篩選統計與 CSV 匯出；原 HTML 網頁版尚無追蹤頁。</td><td>驗證新增／修正紀錄、重設累計與帶入換算。平均出金抽數及 UP 率只描述手動紀錄，不代表未來機率。</td><td class="priority">P1</td></tr>
-              <tr><td>跨卡池規劃</td><td>App 已有多活動規劃與進度校正；網頁版可先預留下一池資源。</td><td>觀察本次結果如何改變下一池計畫，確認切頁時是否保留上下文。</td><td class="priority">P1</td></tr>
+              <tr><td>跨卡池規劃與手機操作<br>1 筆選改善手機版面與順暢度</td><td>App 已有多活動規劃與進度校正；網頁版可先預留下一池資源。</td><td>觀察本次結果如何改變下一池計畫，並於 320–390px 手機畫面檢核單手操作與切換順暢度。</td><td class="priority">P1</td></tr>
               <tr><td>其他省錢方式<br>1 筆提 MyCard</td><td>目前未見 MyCard 購點換算功能。</td><td>先確認使用情境、適用地區與價格來源，再評估是否納入產品。</td><td class="priority">P2</td></tr>
             </tbody>
           </table>
@@ -274,11 +292,11 @@
       <div class="shell">
         <div class="section-label">07 · Research Plan</div>
         <h2>下一輪 UX Research</h2>
-        <p class="intro">招募 5–7 位玩家進行半結構訪談與任務測試，涵蓋首次／回訪、活動中途加入、港幣／馬幣記帳與 App 追蹤使用情境。依各自的平台安排任務，不要求每位玩家都用過全部功能。</p>
+        <p class="intro">招募 5–7 位玩家進行半結構訪談與任務測試，涵蓋首次／回訪、活動中途加入、直接記帳與重複複製、港幣／馬幣記帳與 App 追蹤使用情境。依各自的平台安排任務，不要求每位玩家都用過全部功能。</p>
         <div class="grid">
-          <article class="card"><span class="tag">訪談問題</span><ul><li>最近一次在哪個階段開始規劃？</li><li>已用贈券、返券與剩餘目標怎麼算？</li><li>所在地售價與實付金額怎麼確認？</li><li>抽完後原本記什麼？為何中斷記錄？</li></ul></article>
-          <article class="card"><span class="tag">任務測試</span><ul><li>辨認一筆官方與一筆預測排期</li><li>調整已用贈券，說出剩餘缺口</li><li>以所在地幣別選包並確認記帳</li><li>在 App 新增五星、校正累計與保證，再帶入換算</li></ul></article>
-          <article class="card"><span class="tag">觀察重點</span><ul><li>首次使用能否找到下一步</li><li>是否混淆目前累計與五星出現抽數</li><li>能否解釋保守目標及統計分母</li><li>跨頁是否重填、記錄是否有負擔</li></ul></article>
+          <article class="card"><span class="tag">訪談問題</span><ul><li>最近一次在哪個階段開始規劃或記帳？</li><li>已用贈券、返券與剩餘目標怎麼算？</li><li>所在地售價與重複購買項目通常怎麼記錄？</li><li>抽完後原本記什麼？為何中斷記錄？</li></ul></article>
+          <article class="card"><span class="tag">任務測試</span><ul><li>辨認一筆官方與一筆預測排期</li><li>調整已用贈券，說出剩餘缺口</li><li>以所在地幣別選包並確認記帳，再從明細或最近紀錄複製一筆重複花費</li><li>在 App 新增五星、校正累計與保證，再帶入換算</li></ul></article>
+          <article class="card"><span class="tag">觀察重點</span><ul><li>首次使用能否找到下一步、手機操作是否順手</li><li>複製既有花費時是否注意到消費日期與幣別提示</li><li>是否混淆目前累計與五星出現抽數，能否解釋保守目標</li><li>跨頁是否重填、持續記帳與追蹤是否有負擔</li></ul></article>
         </div>
       </div>
     </section>
@@ -324,6 +342,6 @@
     </section>
   </main>
 
-  <footer><div class="shell">深空省省 UX Research Repository · 更新於 2026.11.12。依 18 筆問卷回覆與兩版原始碼整理；Persona、功能理解與持續使用效果仍待訪談及任務測試驗證。</div></footer>
+  <footer><div class="shell">深空省省 UX Research Repository · 更新於 2026.12.28。依 23 筆問卷回覆與兩版原始碼整理；Persona、記帳複製流暢度、功能理解與持續使用效果仍待訪談及任務測試驗證。</div></footer>
 </body>
 </html>
