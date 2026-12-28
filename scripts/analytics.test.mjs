@@ -59,6 +59,8 @@ test('only fixed feature/action labels and allowlisted campaign parameters leave
   assert.equal(app.events().length, count);
   app.window.LAD_ANALYTICS.use('wallet', 'expense_add', { amount: 9999, note: 'secret' });
   assert.deepEqual(JSON.parse(JSON.stringify(app.events().at(-1)[2])), { feature: 'wallet', action: 'expense_add' });
+  app.window.LAD_ANALYTICS.use('wallet', 'expense_copy', { note: 'secret' });
+  assert.deepEqual(JSON.parse(JSON.stringify(app.events().at(-1)[2])), { feature: 'wallet', action: 'expense_copy' });
 });
 
 test('typing is debounced and wallet text inputs never trigger calculator analytics', () => {

@@ -48,3 +48,46 @@ test('new entries keep currency and decimals through editing and reload, and swi
   get('expAmt').value='150';ctx.setWalletCurrency('HKD');
   assert.equal(get('expAmt').value,'');assert.equal(get('spentText').textContent,'HK$0');
 });
+test('duplicating an expense fills the form safely, isolates currencies, and builds deduplicated recent templates',()=>{
+  const seed=[
+    {id:1,date:'2026-09-20',amt:170,currency:'TWD',cat:'月卡/週卡',note:'月卡'},
+    {id:2,date:'2026-10-05',amt:330,currency:'TWD',cat:'抽卡禮包',note:'二階禮包'},
+    {id:3,date:'2026-10-06',amt:330,currency:'TWD',cat:'抽卡禮包',note:'二階禮包'},
+    {id:4,date:'2026-10-04',amt:4.9,currency:'MYR',cat:'抽卡禮包',note:'MYR包'},
+  ];
+  const {ctx,get,store}=mount({expenses:seed});
+  assert.equal(get('recentCopyWrap').hidden,false);
+  assert.deepEqual(Array.from(ctx.recentExpenseTemplates(),e=>e.id),[3,1]);
+  assert.match(get('expList').innerHTML,/duplicateExpense\(3\)/);
+
+  // Copying from an earlier month fills today's date when form date is empty, and saves a distinct new record.
+  ctx.duplicateExpense(1);
+  assert.equal(get('expAmt').value,170);
+  assert.equal(get('expCat').value,'月卡/週卡');
+  assert.equal(get('expNote').value,'月卡');
+  assert.equal(get('expDate').value,'2026-10-07');
+  assert.equal(get('expCopyNotice').hidden,false);
+  ctx.addExpense();
+  assert.equal(store.expenses.length,5);
+  assert.notEqual(store.expenses[0].id,1);
+  assert.equal(store.expenses[0].amt,170);
+  assert.equal(store.expenses[0].cat,'月卡/週卡');
+  assert.equal(store.expenses[0].note,'月卡');
+  assert.equal(store.expenses[0].date,'2026-10-07');
+  assert.equal(get('expCopyNotice').hidden,true);
+
+  // Keeping a chosen backfill date lets users copy repeatedly onto that same date.
+  get('expDate').value='2026-10-02';
+  ctx.duplicateExpense(3);
+  assert.equal(get('expDate').value,'2026-10-02');
+  assert.equal(get('expAmt').value,330);
+
+  // Switching currency clears copied draft/notice and isolates recent templates to the selected currency.
+  ctx.setWalletCurrency('MYR');
+  assert.equal(get('expAmt').value,'');
+  assert.equal(get('expNote').value,'');
+  assert.equal(get('expCopyNotice').hidden,true);
+  assert.deepEqual(Array.from(ctx.recentExpenseTemplates(),e=>e.id),[4]);
+  ctx.setWalletCurrency('HKD');
+  assert.equal(get('recentCopyWrap').hidden,true);
+});

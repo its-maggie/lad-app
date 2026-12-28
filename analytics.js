@@ -8,7 +8,7 @@
   const actions = {
     calendar: ['month_change', 'date_select', 'filter_change'],
     converter: ['calculate', 'pack_quantity', 'pack_recommendation', 'pack_record_prefill'],
-    wallet: ['budget_save', 'expense_add', 'expense_edit'],
+    wallet: ['budget_save', 'expense_add', 'expense_edit', 'expense_copy'],
   };
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
