@@ -17,7 +17,7 @@
 - 分頁瀏覽：`feature_view` 事件的使用者數，依 `feature` 區分排期、換算與錢包。初次顯示排期會送出一次；同一分頁重複點擊不重送。
 - 實際操作：`app_use` 事件的「使用者總數」代表執行過下列操作的瀏覽器使用者；「事件計數」是操作次數，不能當人數。
 - `feature`：`calendar`、`converter`、`wallet`。
-- `action`：`month_change`、`date_select`、`filter_change`、`calculate`、`pack_quantity`、`pack_recommendation`、`pack_record_prefill`、`budget_save`、`expense_add`、`expense_edit`。
+- `action`：`month_change`、`date_select`、`filter_change`、`calculate`、`pack_quantity`、`pack_recommendation`、`pack_record_prefill`、`budget_save`、`expense_add`、`expense_edit`、`expense_copy`。
 
 換算輸入停止 800 毫秒後才送出操作，初始化及還原既存資料不算使用。禮包帶入記帳只計預填操作，成功儲存後才計 `expense_add`。閱讀排期但沒有操作的訪客會有分頁瀏覽，沒有 `app_use`。
 
